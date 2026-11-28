@@ -566,6 +566,19 @@ data:
           "type": "timeseries"
         },
         {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 27
+          },
+          "id": 22,
+          "panels": [],
+          "title": "Containers",
+          "type": "row"
+        },
+        {
           "datasource": {
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
@@ -810,8 +823,25 @@ data:
                 },
                 "properties": [
                   {
+                    "id": "custom.width",
+                    "value": 100
+                  },
+                  {
                     "id": "unit",
                     "value": "percentunit"
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "continuous-GrYlRd"
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "mode": "gradient",
+                      "type": "gauge"
+                    }
                   },
                   {
                     "id": "decimals",
@@ -825,7 +855,7 @@ data:
             "h": 9,
             "w": 24,
             "x": 0,
-            "y": 27
+            "y": 28
           },
           "id": 21,
           "options": {
