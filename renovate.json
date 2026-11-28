@@ -3,7 +3,8 @@
   "extends": [
     "config:recommended",
     ":disableRateLimiting",
-    ":automergeMinor"
+    ":automergeMinor",
+    ":automergeDigest"
   ],
   "dependencyDashboard": {
     "title": "Renovate Dashboard 🤖"
@@ -26,17 +27,6 @@
         "minor"
       ],
       "automerge": false
-    },
-    {
-      "description": "Own images are pinned by digest; deploy new builds automatically once lint passes",
-      "matchPackageNames": [
-        "ghcr.io/antoncuranz/**",
-        "registry.gitlab.com/antoncuranz/**"
-      ],
-      "matchUpdateTypes": [
-        "digest"
-      ],
-      "automerge": true
     }
   ],
   "customManagers": [
