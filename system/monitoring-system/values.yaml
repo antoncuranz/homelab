@@ -10,11 +10,35 @@ kube-prometheus-stack:
     forceDeployDatasources: true
   prometheus:
     prometheusSpec:
+      secrets:
+        - cloudlab-metrics
       ruleSelectorNilUsesHelmValues: false
       serviceMonitorSelectorNilUsesHelmValues: false
       podMonitorSelectorNilUsesHelmValues: false
       probeSelectorNilUsesHelmValues: false
       additionalScrapeConfigs:
+        - job_name: cloudlab-node-exporter
+          scheme: https
+          metrics_path: /node/metrics
+          scrape_interval: 1m
+          scrape_timeout: 10s
+          basic_auth:
+            username_file: /etc/prometheus/secrets/cloudlab-metrics/username
+            password_file: /etc/prometheus/secrets/cloudlab-metrics/password
+          static_configs:
+            - targets: [metrics-test.cura.nz]
+              labels:
+                cluster: cloudlab
+        - job_name: cloudlab-podman-exporter
+          scheme: https
+          metrics_path: /podman/metrics
+          scrape_interval: 1m
+          scrape_timeout: 10s
+          basic_auth:
+            username_file: /etc/prometheus/secrets/cloudlab-metrics/username
+            password_file: /etc/prometheus/secrets/cloudlab-metrics/password
+          static_configs:
+            - targets: [metrics-test.cura.nz]
         - job_name: opnsense-node-exporter
           scrape_interval: 1m
           scrape_timeout: 10s
