@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/antoncuranz/money-tracking/backend
-            tag: latest@sha256:e847da0e1034329a636bb99bb0e643567837a43d27f5903ce64ad5cf226fdde7
+            tag: latest@sha256:ac19db3c4c3bd3912117fb9c88b8469bbe48dc2663f01e9fd555b192c750f7b3
             pullPolicy: Always
           env:
             ACTUAL_BASE_URL: "http://actual-rest.actual.svc.cluster.local:5007"
