@@ -316,7 +316,7 @@ data:
           "type": "timeseries"
         },
         {
-          "collapsed": true,
+          "collapsed": false,
           "datasource": {
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
@@ -450,7 +450,7 @@ data:
               "refId": "B"
             }
           ],
-          "title": "Recieved Network Traffic",
+          "title": "Received Network Traffic",
           "type": "timeseries"
         },
         {
@@ -761,18 +761,6 @@ data:
               {
                 "matcher": {
                   "id": "byName",
-                  "options": "Host"
-                },
-                "properties": [
-                  {
-                    "id": "custom.width",
-                    "value": 297
-                  }
-                ]
-              },
-              {
-                "matcher": {
-                  "id": "byName",
                   "options": "ID"
                 },
                 "properties": [
@@ -808,6 +796,22 @@ data:
                       "mode": "gradient",
                       "type": "gauge"
                     }
+                  },
+                  {
+                    "id": "decimals",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "CPU Usage"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percentunit"
                   },
                   {
                     "id": "decimals",
@@ -852,7 +856,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "podman_container_info{instance=~\"$instance\", name=~\"$name\"}",
+              "expr": "label_replace(podman_container_info{instance=~\"$instance\", name=~\"$name\"}, \"image\", \"$1\", \"image\", \"([^@]+)(@.*)?\")",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -888,7 +892,7 @@ data:
               "instant": true,
               "legendFormat": "__auto",
               "range": false,
-              "refId": "momery"
+              "refId": "memory"
             },
             {
               "datasource": {
@@ -949,6 +953,21 @@ data:
               "legendFormat": "__auto",
               "range": false,
               "refId": "mem_percentage"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "podman_container_info{instance=~\"$instance\", name=~\"$name\"} * on (instance, id) group_right (name) sum by (instance, id) (rate(podman_container_cpu_seconds_total[5m]))",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "legendFormat": "__auto",
+              "range": false,
+              "refId": "cpu_usage"
             }
           ],
           "title": "Container Overview",
@@ -960,15 +979,15 @@ data:
                   "names": [
                     "id",
                     "image",
-                    "instance",
                     "name",
                     "ports",
                     "Value #state",
-                    "Value #momery",
+                    "Value #memory",
                     "Value #exit_code",
                     "Value #uptime",
                     "Value #PID",
-                    "Value #mem_percentage"
+                    "Value #mem_percentage",
+                    "Value #cpu_usage"
                   ]
                 }
               }
@@ -985,20 +1004,21 @@ data:
                   "Value": true,
                   "Value #A": true,
                   "__name__": true,
-                  "job": true
+                  "job": true,
+                  "instance": true
                 },
                 "indexByName": {
                   "Value #PID": 8,
                   "Value #exit_code": 10,
                   "Value #mem_percentage": 4,
-                  "Value #momery": 3,
                   "Value #state": 7,
                   "Value #uptime": 9,
                   "id": 1,
                   "image": 5,
-                  "instance": 2,
                   "name": 0,
-                  "ports": 6
+                  "ports": 6,
+                  "Value #memory": 3,
+                  "Value #cpu_usage": 4
                 },
                 "renameByName": {
                   "Value": "",
@@ -1009,15 +1029,15 @@ data:
                   "Value #ext_code": "错误代码",
                   "Value #mem_max": "内存使用率",
                   "Value #mem_percentage": "Mem Usage",
-                  "Value #momery": "Memory",
                   "Value #state": "Status",
                   "Value #uptime": "Uptime",
                   "id": "ID",
                   "image": "Image",
-                  "instance": "Host",
                   "name": "name",
                   "ports": "Port",
-                  "state": "状态"
+                  "state": "状态",
+                  "Value #memory": "Memory",
+                  "Value #cpu_usage": "CPU Usage"
                 }
               }
             }
