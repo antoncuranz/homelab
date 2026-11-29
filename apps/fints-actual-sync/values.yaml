@@ -1,20 +1,19 @@
 app-template:
   controllers:
     main:
+      forceRename: fints-actual-sync
       strategy: RollingUpdate
-
       containers:
         main:
           image:
-            repository: ghcr.io/antoncuranz/fints-actual-sync
-            tag: latest@sha256:3c8a689e9bcf41002a731aa446ef772e8f9d9f9c821d09152e8ada877cafaf10
+            repository: ghcr.io/antoncuranz/fints-actual-sync/backend
+            tag: latest@sha256:f309e9513c94a21eee6ca79ef17980f871f442d92731da06c8df878df2356575
             pullPolicy: Always
           env:
-            LOG_LEVEL: "DEBUG"
             ACTUAL_API_URL: "http://actual-rest.actual.svc.cluster.local:5007"
             BASE_URL: "https://fints.serverton.de"
-            ALLOWED_HOSTS: "*"
-            CSRF_TRUSTED_ORIGINS: "https://fints.serverton.de"
+            DEV_USER: ""
+            ALLOW_UNAUTHENTICATED_INTERNAL_SYNC: "true"
             DATABASE_URL:
               valueFrom:
                 secretKeyRef:
@@ -23,14 +22,74 @@ app-template:
           envFrom:
             - secretRef:
                 name: fints-actual-sync-secrets
+          probes:
+            startup:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /health/live
+                  port: 8000
+                periodSeconds: 5
+                failureThreshold: 60
+            liveness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /health/live
+                  port: 8000
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /health/ready
+                  port: 8000
+                timeoutSeconds: 5
+
+    frontend:
+      strategy: RollingUpdate
+      containers:
+        main:
+          image:
+            repository: ghcr.io/antoncuranz/fints-actual-sync/frontend
+            tag: latest@sha256:dca56e486de3dac6058ecb62fc48cb603b52368743d8b9f1238970b756e02e04
+            pullPolicy: Always
+          env:
+            BACKEND_URL: "http://fints-actual-sync:8000"
+          probes:
+            liveness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /health/live
+                  port: 8080
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /health/ready
+                  port: 8080
 
   service:
     main:
+      forceRename: fints-actual-sync
+      controller: main
       ports:
         http:
           port: 8000
+    frontend:
+      controller: frontend
+      ports:
+        http:
+          port: 8080
+
   route:
     main:
+      forceRename: fints-actual-sync
       hostnames:
         - fints.serverton.de
       parentRefs:
@@ -41,6 +100,13 @@ app-template:
             - path:
                 type: PathPrefix
                 value: /
+          timeouts:
+            request: 3m
+            backendRequest: 3m
+          filters:
+            - type: RequestHeaderModifier
+              requestHeaderModifier:
+                remove: [X-FinTS-ID-Token]
           backendRefs:
-            - identifier: main
-              port: 8000
+            - identifier: frontend
+              port: 8080

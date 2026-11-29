@@ -3,7 +3,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
   name: fints-actual-sync
-  namespace: fints-actual-sync
+  namespace: {{ .Release.Namespace }}
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
@@ -15,5 +15,21 @@ spec:
     clientID: oauth2-proxy
     clientSecret:
       name: oauth2-secrets
+    scopes: [openid, profile]
     redirectURL: https://fints.serverton.de/oauth2/callback
     logoutPath: /oauth2/logout
+    forwardIDToken:
+      header: X-FinTS-ID-Token
+  jwt:
+    providers:
+      - name: keycloak
+        issuer: https://keycloak.serverton.de/realms/serverton
+        audiences: [oauth2-proxy]
+        remoteJWKS:
+          uri: https://keycloak.serverton.de/realms/serverton/protocol/openid-connect/certs
+        extractFrom:
+          headers:
+            - name: X-FinTS-ID-Token
+        claimToHeaders:
+          - claim: preferred_username
+            header: X-Auth-Request-Preferred-Username
