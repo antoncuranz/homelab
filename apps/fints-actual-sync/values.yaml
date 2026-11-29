@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/antoncuranz/fints-actual-sync/backend
-            tag: latest@sha256:f309e9513c94a21eee6ca79ef17980f871f442d92731da06c8df878df2356575
+            tag: latest@sha256:8b2271201589303e51cab9b89c5ee2e97cacc18605be314ed258f24c2dbfd9c6
             pullPolicy: Always
           env:
             ACTUAL_API_URL: "http://actual-rest.actual.svc.cluster.local:5007"
@@ -54,7 +54,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/antoncuranz/fints-actual-sync/frontend
-            tag: latest@sha256:dca56e486de3dac6058ecb62fc48cb603b52368743d8b9f1238970b756e02e04
+            tag: latest@sha256:db5db39efa5d82a5fc73dad8215e3f528f1292468ed9d03ac6b12e94e72ba89b
             pullPolicy: Always
           env:
             BACKEND_URL: "http://fints-actual-sync:8000"
