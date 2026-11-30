@@ -50,7 +50,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/antoncuranz/money-tracking/frontend
-            tag: latest@sha256:4096e2efd7b673805239a805ab36a7fec3f79d222a15378e44a253232f1c5e05
+            tag: latest@sha256:cab01dedc3570e0d6f5bf4e3dab7f2f8177eb3a04b7933422c7dab0ff34abff9
             pullPolicy: Always
 
       extraSelectorLabels:
