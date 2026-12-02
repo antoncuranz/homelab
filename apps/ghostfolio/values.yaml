@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: ghostfolio/ghostfolio
-            tag: 3.101.0
+            tag: 3.102.0
           probes:
             liveness:
               enabled: true
