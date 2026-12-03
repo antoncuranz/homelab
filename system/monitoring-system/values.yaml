@@ -26,7 +26,7 @@ kube-prometheus-stack:
             username_file: /etc/prometheus/secrets/cloudlab-metrics/username
             password_file: /etc/prometheus/secrets/cloudlab-metrics/password
           static_configs:
-            - targets: [metrics-test.cura.nz]
+            - targets: [metrics.cura.nz]
               labels:
                 cluster: cloudlab
         - job_name: cloudlab-podman-exporter
@@ -38,7 +38,7 @@ kube-prometheus-stack:
             username_file: /etc/prometheus/secrets/cloudlab-metrics/username
             password_file: /etc/prometheus/secrets/cloudlab-metrics/password
           static_configs:
-            - targets: [metrics-test.cura.nz]
+            - targets: [metrics.cura.nz]
         - job_name: opnsense-node-exporter
           scrape_interval: 1m
           scrape_timeout: 10s
