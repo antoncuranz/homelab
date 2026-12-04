@@ -16,7 +16,7 @@ spec:
         spec:
           containers:
             - name: amex-import-container
-              image: ghcr.io/antoncuranz/money-tracking/scripts:latest@sha256:557170d3caad5427c2b59f015acaa7875667d35494a4173374818de84e9a286e
+              image: git.cura.nz/antoncuranz/dollar-bridge/scripts:latest@sha256:e47ee27d55d84834ca6b60e3f4bc01c7d5472c4436080981018a50e503f29293
               imagePullPolicy: Always
               command:
                 - /bin/sh

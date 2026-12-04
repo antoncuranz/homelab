@@ -6,8 +6,8 @@ app-template:
       containers:
         main:
           image:
-            repository: ghcr.io/antoncuranz/money-tracking/backend
-            tag: latest@sha256:36da5eaaddd17fb49a30bd90876a7da7c73a24cab5918255c51804063540759c
+            repository: git.cura.nz/antoncuranz/dollar-bridge/backend
+            tag: latest@sha256:89f3754f7d735f2bbbb9bc666b5404f4fc55c05df8c94ca04653689ea8b94b67
             pullPolicy: Always
           env:
             ACTUAL_BASE_URL: "http://actual-rest.actual.svc.cluster.local:5007"
@@ -49,8 +49,8 @@ app-template:
       containers:
         main:
           image:
-            repository: ghcr.io/antoncuranz/money-tracking/frontend
-            tag: latest@sha256:cab01dedc3570e0d6f5bf4e3dab7f2f8177eb3a04b7933422c7dab0ff34abff9
+            repository: git.cura.nz/antoncuranz/dollar-bridge/frontend
+            tag: latest@sha256:25a09814cff67731d68ac33a95e61c25537fdf5f629ae47479bcf9f080534fe2
             pullPolicy: Always
 
       extraSelectorLabels:
