@@ -73,7 +73,7 @@ app-template:
         main:
           image:
             repository: rhasspy/wyoming-piper
-            tag: 2.5.4
+            tag: 2.5.5
           args:
             - --voice=de_DE-thorsten-medium
           resources:
