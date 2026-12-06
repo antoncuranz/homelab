@@ -16,7 +16,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: podman
     steps:
       - uses: actions/checkout@v7
         with:
