@@ -220,7 +220,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/home-operations/sonarr
-            tag: 5.0.0.3041
+            tag: 5.0.0.3119
           env:
             SONARR__SERVER__PORT: &port3 8989
             SONARR__LOG__DBENABLED: false
