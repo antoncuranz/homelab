@@ -96,7 +96,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/home-operations/prowlarr
-            tag: 3.1.0.5799
+            tag: 3.2.0.5840
           env:
             TZ: Europe/Berlin
             PROWLARR__SERVER__PORT: &port1 9696
