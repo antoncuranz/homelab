@@ -56,7 +56,7 @@ app-template:
         redis:
           image:
             repository: public.ecr.aws/docker/library/redis
-            tag: 8.12.1
+            tag: 8.12.2
 
       pod:
         securityContext:
