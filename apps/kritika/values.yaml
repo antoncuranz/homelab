@@ -10,7 +10,7 @@ kritika:
         accounts: [antoncuranz]
         privateKey: { env: FORGEJO_PRIVATE_KEY }
         webhookSecret: { env: FORGEJO_WEBHOOK_SECRET }
-        # Add audience and runnerAudience after creating the Forgejo integrations.
+        audience: "u:3:2b462b53-e699-4e9a-ad16-0b4b82789a37"
     providers:
       plan:
         type: chatgpt
