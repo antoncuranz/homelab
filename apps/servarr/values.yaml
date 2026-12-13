@@ -80,6 +80,45 @@ app-template:
       extraSelectorLabels:
         app.kubernetes.io/name: jellyseerr
         app.kubernetes.io/controller: main
+    maintainerr:
+      strategy: Recreate
+      pod:
+        securityContext:
+          runAsUser: 568
+          runAsGroup: 568
+          fsGroup: 568
+          fsGroupChangePolicy: OnRootMismatch
+      containers:
+        main:
+          image:
+            repository: ghcr.io/maintainerr/maintainerr
+            tag: v3.34.0
+          env:
+            TZ: Europe/Berlin
+          probes:
+            liveness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /api/health/live
+                  port: 6246
+                initialDelaySeconds: 30
+                periodSeconds: 30
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                httpGet:
+                  path: /api/health/ready
+                  port: 6246
+                initialDelaySeconds: 10
+                periodSeconds: 10
+            startup:
+              enabled: false
+      extraSelectorLabels:
+        app.kubernetes.io/name: maintainerr
+        app.kubernetes.io/controller: main
     prowlarr:
       strategy: RollingUpdate
 
@@ -400,6 +439,19 @@ app-template:
           main:
             - path: /app/config
       forceRename: servarr-jellyseerr
+    maintainerr-config:
+      enabled: true
+      accessMode: ReadWriteOnce
+      size: 1Gi
+      dataSourceRef:
+        kind: ReplicationDestination
+        apiGroup: volsync.backube
+        name: maintainerr-dst
+      advancedMounts:
+        maintainerr:
+          main:
+            - path: /opt/data
+      forceRename: servarr-maintainerr
     prowlarr-config:
       enabled: true
       accessMode: ReadWriteOnce
@@ -547,6 +599,12 @@ app-template:
 
       forceRename: servarr-jellyseerr
       controller: jellyseerr
+    maintainerr:
+      ports:
+        http:
+          port: 6246
+      forceRename: servarr-maintainerr
+      controller: maintainerr
     prowlarr:
       ports:
         http:
@@ -621,6 +679,21 @@ app-template:
 ######################
 
       forceRename: servarr-jellyseerr
+    maintainerr:
+      hostnames:
+        - maintainerr.serverton.de
+      parentRefs:
+        - name: envoy-gateway
+          namespace: envoy-gateway
+      rules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /
+          backendRefs:
+            - identifier: maintainerr
+              port: 6246
+      forceRename: servarr-maintainerr
     prowlarr:
       hostnames:
         - prowlarr.serverton.de

@@ -48,7 +48,7 @@ spec:
     matchExpressions:
       - key: app.kubernetes.io/name
         operator: In
-        values: ["jellyfin", "jellyseerr"]
+        values: ["jellyfin", "jellyseerr", "maintainerr"]
   egress:
     - {}
   policyTypes:

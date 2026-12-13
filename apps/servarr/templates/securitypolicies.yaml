@@ -92,3 +92,23 @@ spec:
       name: oauth2-secrets
     redirectURL: https://sabnzbd.serverton.de/oauth2/callback
     logoutPath: /oauth2/logout
+
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: maintainerr
+  namespace: servarr
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: servarr-maintainerr
+  oidc:
+    provider:
+      issuer: https://keycloak.serverton.de/realms/serverton
+    clientID: oauth2-proxy
+    clientSecret:
+      name: oauth2-secrets
+    redirectURL: https://maintainerr.serverton.de/oauth2/callback
+    logoutPath: /oauth2/logout
