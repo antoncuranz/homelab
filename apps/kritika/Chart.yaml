@@ -1,0 +1,7 @@
+apiVersion: v2
+name: kritika
+version: 0.0.0
+dependencies:
+  - name: kritika
+    version: 0.0.132
+    repository: oci://ghcr.io/home-operations/charts

@@ -1,0 +1,42 @@
+kritika:
+  config:
+    webUrl: https://kritika.serverton.de
+    auth:
+      admin:
+        password: { env: ADMIN_PASSWORD }
+    forgejo:
+      homelab:
+        host: git.cura.nz
+        accounts: [antoncuranz]
+        privateKey: { env: FORGEJO_PRIVATE_KEY }
+        webhookSecret: { env: FORGEJO_WEBHOOK_SECRET }
+        # Add audience and runnerAudience after creating the Forgejo integrations.
+    providers:
+      plan:
+        type: chatgpt
+    review:
+      model: plan/~sol-latest
+  envFrom:
+    - secretRef:
+        name: kritika-credentials
+  database:
+    owner:
+      existingSecret: database-kritika-owner
+      key: POSTGRES_URL
+    app:
+      existingSecret: database-kritika-app
+      key: POSTGRES_URL
+      # movetokube sets the generated login's default role to this group.
+      role: kritika-writer
+  httpRoute:
+    enabled: true
+    hostnames: [kritika.serverton.de]
+    parentRefs:
+      - name: envoy-gateway
+        namespace: envoy-gateway
+  networkPolicy:
+    type: cilium
+    postgres:
+      namespace: database
+      podSelector:
+        cnpg.io/cluster: database-cluster
