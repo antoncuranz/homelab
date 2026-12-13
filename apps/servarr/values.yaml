@@ -92,7 +92,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/maintainerr/maintainerr
-            tag: v3.34.0
+            tag: 3.34.0
           env:
             TZ: Europe/Berlin
           probes:
