@@ -11,11 +11,15 @@ kritika:
         privateKey: { env: FORGEJO_PRIVATE_KEY }
         webhookSecret: { env: FORGEJO_WEBHOOK_SECRET }
         audience: "u:3:2b462b53-e699-4e9a-ad16-0b4b82789a37"
+    # git.cura.nz resolves to the Envoy Gateway's LAN address. The runner
+    # gateway refuses private destinations unless an allow entry covers them.
+    egress:
+      allow: [192.168.1.13]
     providers:
       plan:
         type: chatgpt
     review:
-      model: plan/~sol-latest
+      model: plan/~terra-latest
   envFrom:
     - secretRef:
         name: kritika-credentials
@@ -36,6 +40,20 @@ kritika:
         namespace: envoy-gateway
   networkPolicy:
     type: cilium
+    # The Forgejo hostname resolves to the Gateway's LoadBalancer address, which
+    # Cilium DNATs to the Envoy pod's 10443 port. The chart's egressPorts rule
+    # covers 443 at the original destination, not the translated one.
+    extraEgress:
+      - to:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: envoy-gateway
+            podSelector:
+              matchLabels:
+                app.kubernetes.io/name: envoy
+        ports:
+          - port: 10443
+            protocol: TCP
     postgres:
       namespace: database
       podSelector:
