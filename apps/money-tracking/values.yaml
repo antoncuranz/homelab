@@ -50,7 +50,7 @@ app-template:
         main:
           image:
             repository: git.cura.nz/antoncuranz/dollar-bridge/frontend
-            tag: latest@sha256:89173dcbf0111cd7b2289e1d463a01540df7466701612cee25a6305e07f825c9
+            tag: latest@sha256:bdc6f798b2b1fc116c6d9e76902df8f8c7309d18354de4e99102b7029398e5aa
             pullPolicy: Always
 
       extraSelectorLabels:
