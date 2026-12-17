@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: git.cura.nz/antoncuranz/dollar-bridge/backend
-            tag: latest@sha256:05a0ab9e21d5e9c00e1cab5a3d5a652fe74b45debe87986418310f84dc726fba
+            tag: latest@sha256:59f8a3f00b772c0c6df165c125e54589762015c89dce6127c945dd1c974fe1db
             pullPolicy: Always
           env:
             ACTUAL_BASE_URL: "http://actual-rest.actual.svc.cluster.local:5007"
