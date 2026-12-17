@@ -22,7 +22,7 @@ keycloak:
     existingSecretPasswordKey: PASSWORD
   initContainers:
     - name: theme-provider
-      image: git.cura.nz/antoncuranz/keycloak-theme@sha256:1d3a79b627b6f85b2527e3491c3a1e1f63ec287f883afd6bb0e13cb29e0a38b4
+      image: git.cura.nz/antoncuranz/keycloak-theme@sha256:a0f0efaadfa64fa74bc959469355ce4f18a98cd668dd4a4e34b974b1db3d2bff
       command: [sh, -ec]
       args:
         - cp /theme/keycloak-theme.jar /providers/keycloak-theme.jar
