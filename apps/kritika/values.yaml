@@ -4,6 +4,13 @@ kritika:
     auth:
       admin:
         password: { env: ADMIN_PASSWORD }
+      oidc:
+        name: Keycloak
+        issuer: https://keycloak.serverton.de/realms/serverton
+        clientId: kritika
+        clientSecret: { env: OIDC_CLIENT_SECRET }
+        scopes: [openid, profile, email]
+        roleMappingExpr: 'claims.preferred_username == "ant0n" ? "admin" : ""'
     forgejo:
       homelab:
         host: git.cura.nz
