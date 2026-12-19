@@ -5,7 +5,7 @@ kritika:
       admin:
         password: { env: ADMIN_PASSWORD }
       oidc:
-        name: Keycloak
+        name: Serverton
         issuer: https://keycloak.serverton.de/realms/serverton
         clientId: kritika
         clientSecret: { env: OIDC_CLIENT_SECRET }
