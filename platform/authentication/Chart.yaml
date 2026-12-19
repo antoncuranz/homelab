@@ -2,6 +2,6 @@ apiVersion: v2
 name: authentication
 version: 0.0.0
 dependencies:
-  - name: keycloak
-    version: 25.2.0
-    repository: https://charts.bitnami.com/bitnami
+  - name: keycloak-operator-helm
+    version: 26.8.3
+    repository: oci://quay.io/keycloak

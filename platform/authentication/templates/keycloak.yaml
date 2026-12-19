@@ -1,0 +1,72 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: keycloak
+  namespace: {{ .Release.Namespace }}
+spec:
+  instances: 1
+  # The theme JAR is copied in by an init container, so Keycloak must augment
+  # on startup instead of starting with --optimized.
+  startOptimized: false
+  db:
+    vendor: postgres
+    host: database-cluster-rw.database.svc.cluster.local
+    database: keycloak
+    usernameSecret:
+      name: database-keycloak-user
+      key: LOGIN
+    passwordSecret:
+      name: database-keycloak-user
+      key: PASSWORD
+  http:
+    httpEnabled: true
+    serviceName: keycloak
+    serviceHttpPort: 80
+  hostname:
+    hostname: https://keycloak.serverton.de
+  proxy:
+    headers: xforwarded
+  env:
+    - name: QUARKUS_TRANSACTION_MANAGER_ENABLE_RECOVERY
+      value: "true"
+  resources:
+    requests:
+      cpu: 1
+      memory: 3072Mi
+    limits:
+      cpu: 6
+      memory: 12288Mi
+  unsupported:
+    podTemplate:
+      spec:
+        securityContext:
+          fsGroup: 1000
+        initContainers:
+          - name: install-keycloak-theme
+            image: {{ .Values.theme.image }}
+            command:
+              - sh
+              - -ec
+              - cp /theme/keycloak-theme.jar /theme-out/keycloak-theme.jar && chmod 644 /theme-out/keycloak-theme.jar
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: [ALL]
+              readOnlyRootFilesystem: true
+              seccompProfile:
+                type: RuntimeDefault
+            volumeMounts:
+              - name: keycloak-theme
+                mountPath: /theme-out
+        containers:
+          - volumeMounts:
+              - name: keycloak-theme
+                mountPath: /opt/keycloak/providers/keycloak-theme.jar
+                subPath: keycloak-theme.jar
+                readOnly: true
+        volumes:
+          - name: keycloak-theme
+            emptyDir: {}

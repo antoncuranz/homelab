@@ -1,45 +1,12 @@
-keycloak:
-  image:
-    repository: bitnamilegacy/keycloak
-  production: true
-  commonAnnotations: # the PDB has no annotation value of its own
-    ignore-check.kube-linter.io/pdb-unhealthy-pod-eviction-policy: "upstream chart has no setting for it"
-  proxy: edge
-  proxyHeaders: xforwarded
-  resourcesPreset: "2xlarge"
-  extraEnvVars:
-    - name: "QUARKUS_TRANSACTION_MANAGER_ENABLE_RECOVERY"
-      value: "true"
-  ingress:
-    enabled: false
-  postgresql:
-    enabled: false
-  externalDatabase:
-    host: database-cluster-rw.database.svc.cluster.local
-    database: keycloak
-    existingSecret: database-keycloak-user
-    existingSecretUserKey: LOGIN
-    existingSecretPasswordKey: PASSWORD
-  initContainers:
-    - name: theme-provider
-      image: git.cura.nz/antoncuranz/keycloak-theme@sha256:a0f0efaadfa64fa74bc959469355ce4f18a98cd668dd4a4e34b974b1db3d2bff
-      command: [sh, -ec]
-      args:
-        - cp /theme/keycloak-theme.jar /providers/keycloak-theme.jar
-      securityContext:
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop: [ALL]
-        readOnlyRootFilesystem: true
-        runAsGroup: 1001
-        runAsNonRoot: true
-        runAsUser: 1001
-        seccompProfile:
-          type: RuntimeDefault
-      volumeMounts:
-        # Bitnami's prepare-write-dirs init container populates this subPath.
-        - name: empty-dir
-          mountPath: /providers
-          subPath: app-providers-dir
-  auth:
-    adminPassword: "unused"
+keycloak-operator-helm:
+  crds:
+    enabled: true
+  operator:
+    envs:
+      QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKCONTROLLER_NAMESPACES: authentication
+      QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKOIDCCLIENTCONTROLLER_NAMESPACES: authentication
+      QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKREALMIMPORTCONTROLLER_NAMESPACES: authentication
+      QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKSAMLCLIENTCONTROLLER_NAMESPACES: authentication
+
+theme:
+  image: git.cura.nz/antoncuranz/keycloak-theme@sha256:a0f0efaadfa64fa74bc959469355ce4f18a98cd668dd4a4e34b974b1db3d2bff

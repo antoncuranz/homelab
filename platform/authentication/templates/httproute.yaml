@@ -15,5 +15,5 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: authentication-keycloak
+        - name: keycloak
           port: 80
