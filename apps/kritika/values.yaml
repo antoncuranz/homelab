@@ -27,6 +27,10 @@ kritika:
         type: chatgpt
     review:
       model: plan/~terra-latest
+    confidence:
+      model: plan/~terra-latest
+      threshold: 4
+      gate: true
   envFrom:
     - secretRef:
         name: kritika-credentials
