@@ -3,5 +3,5 @@ name: kritika
 version: 0.0.0
 dependencies:
   - name: kritika
-    version: 0.0.134
+    version: 0.0.135
     repository: oci://ghcr.io/home-operations/charts
