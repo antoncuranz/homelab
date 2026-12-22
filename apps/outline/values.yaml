@@ -8,7 +8,7 @@ app-template:
         main:
           image:
             repository: outlinewiki/outline # docker.getoutline.com redirects here; Renovate can only query Docker Hub
-            tag: 1.14.0
+            tag: 1.14.1
           env:
             URL: "https://outline.serverton.de"
             REDIS_URL: "redis://localhost:6379"
