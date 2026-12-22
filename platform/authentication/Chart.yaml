@@ -3,5 +3,5 @@ name: authentication
 version: 0.0.0
 dependencies:
   - name: keycloak-operator-helm
-    version: 26.8.3
+    version: 26.8.4
     repository: oci://quay.io/keycloak
