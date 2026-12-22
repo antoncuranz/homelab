@@ -305,7 +305,7 @@ app-template:
         app.kubernetes.io/name: sonarr
         app.kubernetes.io/controller: main
     transmission:
-      replicas: 0
+      replicas: 1
       strategy: RollingUpdate
 
       pod:
@@ -340,7 +340,7 @@ app-template:
             TZ: Europe/Berlin
             TRANSMISSION__BLOCKLIST_URL: "https://github.com/Naunter/BT_BlockLists/raw/master/bt_blocklists.gz"
             TRANSMISSION__DOWNLOAD_DIR: "/downloads/mediarr"
-            TRANSMISSION__INCOMPLETE_DIR_ENABLED: false
+            TRANSMISSION__INCOMPLETE_DIR_ENABLED: "" # any non-empty value (even "false") is truthy in the image template
             TRANSMISSION__RPC_PORT: &port4 9091
             TRANSMISSION__PEER_PORT: 9453
             TRANSMISSION__MESSAGE_LEVEL: 3
