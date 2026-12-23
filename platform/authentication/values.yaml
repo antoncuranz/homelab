@@ -9,4 +9,4 @@ keycloak-operator-helm:
       QUARKUS_OPERATOR_SDK_CONTROLLERS_KEYCLOAKSAMLCLIENTCONTROLLER_NAMESPACES: authentication
 
 theme:
-  image: git.cura.nz/antoncuranz/keycloak-theme@sha256:a8a29f7467f5bea93a9bbbf2aa69d7f1c463b5aa6d70319b61bb49e904d0453c
+  image: git.cura.nz/antoncuranz/keycloak-theme@sha256:4022f73b268baec02aa44c2dd0bd49d478fd9cea9109e8429ff3972d1516093d
