@@ -30,6 +30,8 @@ app-template:
             tag: 26.12.1
           env:
             ACTUAL_SERVER_URL: "http://actual-main.actual.svc.cluster.local:5006"
+            # Must stay well below the hourly sync interval, otherwise the client is never reset
+            ACTUAL_CLIENT_IDLE_TIMEOUT_MINUTES: "15"
           envFrom:
             - secretRef:
                 name: actual-secrets
