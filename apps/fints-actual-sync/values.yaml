@@ -54,7 +54,7 @@ app-template:
         main:
           image:
             repository: git.cura.nz/antoncuranz/fints-actual-sync/frontend
-            tag: latest@sha256:22c10387d2fd1aaa97d4e12c7b247579d73e79a2619698a8042d94d8b9489063
+            tag: latest@sha256:ee2f383b96f97c39962216c32f54794f6ba6e753d35275a84b9750c56cf4c3eb
             pullPolicy: Always
           env:
             BACKEND_URL: "http://fints-actual-sync:8000"
