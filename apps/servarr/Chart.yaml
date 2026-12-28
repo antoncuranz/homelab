@@ -3,5 +3,5 @@ name: servarr
 version: 0.0.0
 dependencies:
   - name: app-template
-    version: 5.4.0
+    version: 5.5.1
     repository: https://bjw-s-labs.github.io/helm-charts
