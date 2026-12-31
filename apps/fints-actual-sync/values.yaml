@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: git.cura.nz/antoncuranz/fints-actual-sync/backend
-            tag: latest@sha256:1f4338822112f29c3a9e0ec6ebe237523c3f76d74a5e1bca24ab8b298e9de178
+            tag: latest@sha256:1eea4879d5d008b261a61fd3d5f4882b79240e1c908325898a1c610ebe82039d
             pullPolicy: Always
           env:
             ACTUAL_API_URL: "http://actual-rest.actual.svc.cluster.local:5007"
